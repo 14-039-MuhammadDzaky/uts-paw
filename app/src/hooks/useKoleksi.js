@@ -1,8 +1,10 @@
-import { useContext } from 'react'
-import { KoleksiContext } from '../context/koleksiContext.js'
+import { useContext } from "react";
+import { KoleksiContext } from "../context/KoleksiProvider.jsx";
 
-export default function useKoleksi() {
-    const konteks = useContext(KoleksiContext)
-    if (!konteks) throw new Error('useKoleksi harus dipakai di dalam <KoleksiProvider>')
-    return konteks
+export function useKoleksi() {
+    const ctx = useContext(KoleksiContext);
+    if (!ctx) throw new Error("useKoleksi harus dipakai di dalam <KoleksiProvider>");
+    return ctx;
 }
+
+export default useKoleksi;
