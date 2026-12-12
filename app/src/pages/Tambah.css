@@ -40,15 +40,25 @@
 }
 
 .formulir button {
-    align-self: flex-start;
-    margin-top: 1rem;
-    padding: 0.6rem 1.5rem;
-    border: 0;
+    background-color: #16a34a;
+    color: #ffffff;
+    border: 1px solid #15803d;
     border-radius: 6px;
-    background: #1f2328;
-    color: #fff;
-    font: inherit;
+    padding: 10px 16px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.formulir button:hover:not(:disabled) {
+    background-color: #15803d;
+}
+
+.formulir button:disabled {
+    background-color: #166534;
+    color: #bbf7d0;
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
 .formulir button:hover {

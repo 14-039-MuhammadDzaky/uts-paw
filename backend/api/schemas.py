@@ -58,3 +58,16 @@ class ItemResponse(ItemBase):
 
     class Config:
         from_attributes = True
+
+
+# --- SCHEMA AI SARAN TUGAS ---
+class SaranTugasIn(BaseModel):
+    judul: str = Field(..., min_length=3, max_length=150)
+    deskripsi: Optional[str] = Field(default="", max_length=2000)
+    daftar_kategori: list[str] = Field(default_factory=list)
+
+
+class SaranTugasOut(BaseModel):
+    kategori_saran: str
+    ringkasan_deskripsi: str
+    keyakinan: float = Field(..., ge=0.0, le=1.0)

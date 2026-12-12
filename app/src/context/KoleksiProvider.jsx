@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "[http://127.0.0.1:8000](http://127.0.0.1:8000)";
 export const KoleksiContext = createContext(null);
 
 // Mengubah format respons API FastAPI -> format komponen React UTS
@@ -137,6 +137,7 @@ export function KoleksiProvider({ children }) {
                 koleksi: items,
                 loading,
                 error,
+                tambah: tambahItem,
                 tambahItem,
                 ubahItem,
                 hapusItem,
